@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#4a2070"/>
+  <!-- Cross icon -->
+  <rect x="135" y="22" width="10" height="38" rx="1" fill="#e0c060"/>
+  <rect x="125" y="32" width="30" height="10" rx="1" fill="#e0c060"/>
+  <!-- Rays -->
+  <line x1="140" y1="18" x2="140" y2="12" stroke="#e0c060" stroke-width="1" opacity=".5"/>
+  <line x1="150" y1="22" x2="155" y2="16" stroke="#e0c060" stroke-width="1" opacity=".5"/>
+  <line x1="130" y1="22" x2="125" y2="16" stroke="#e0c060" stroke-width="1" opacity=".5"/>
+  <line x1="158" y1="37" x2="164" y2="37" stroke="#e0c060" stroke-width="1" opacity=".5"/>
+  <line x1="122" y1="37" x2="116" y2="37" stroke="#e0c060" stroke-width="1" opacity=".5"/>
+  <text x="140" y="82" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#fff" letter-spacing="1">TEMPLO PENTECOSTES</text>
+  <text x="140" y="102" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#e0c060" letter-spacing="2">La Hermosa</text>
+</svg>

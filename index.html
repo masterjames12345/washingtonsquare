@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Washington Square Shopping Center | Escondido, CA</title>
+  <meta name="description" content="Washington Square Shopping Center — dining, healthcare, grocery, retail &amp; services at 1111-1161 E. Washington Ave, Escondido CA 92025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Work Sans',sans-serif;color:var(--text);background:#fff;line-height:1.6}
+    img{max-width:100%;height:auto;display:block}
+    a{text-decoration:none;color:inherit}
+    :root{
+      --dark:#1c2536;--dark2:#2a3448;--amber:#c57b2e;--gold:#d9a840;
+      --blue:#1e3a5f;--blue-dk:#152d4a;--blue-lt:#4a7da8;
+      --text:#1c2536;--muted:#5c6577;--bg:#faf8f5;--white:#fff;--cream:#fdfbf7;
+    }
+    /* ─── TOP BAR ─── */
+    .topbar{background:var(--blue);color:rgba(255,255,255,.88);font-size:13px;padding:7px 52px;display:flex;justify-content:space-between;align-items:center}
+    .topbar a{color:rgba(255,255,255,.88);transition:color .2s}.topbar a:hover{color:var(--gold)}
+    .topbar-r{display:flex;gap:22px;align-items:center}
+    .lang-btn{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:3px 14px;border-radius:14px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Work Sans',sans-serif;letter-spacing:.5px;transition:all .2s}
+    .lang-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+    .lang-mob{display:none}
+    /* ─── HEADER ─── */
+    .header{background:#fff;padding:14px 52px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 1px 8px rgba(0,0,0,.08);transition:padding .3s;border-bottom:1px solid #ddd9d4}
+    .header.scrolled{padding:8px 52px}
+    .logo-w{display:flex;align-items:center;gap:14px;cursor:pointer}
+    .logo-crop{height:80px;overflow:hidden;flex-shrink:0;transition:height .3s}
+    .logo-img{height:108px;width:auto;display:block}
+    .header.scrolled .logo-crop{height:58px}
+    .header.scrolled .logo-img{height:78px}
+    .logo-t .n{font-family:'Cinzel',serif;font-size:16px;letter-spacing:.5px;color:var(--dark);line-height:1.2}
+    .logo-t .s{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);font-weight:500;margin-top:1px}
+    .nav{display:flex;align-items:center;gap:2px}
+    .nav a{color:var(--muted);font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:2px;transition:color .2s,background .2s}
+    .nav a:hover,.nav a.active{color:var(--blue-dk);background:rgba(30,58,95,.08)}
+    .nav .cta{background:var(--amber);color:#fff!important;padding:9px 18px;border-radius:3px;margin-left:8px}
+    .nav .cta:hover{background:var(--gold)!important}
+    .nav-tog{display:none;background:0;border:0;cursor:pointer;color:var(--dark);font-size:26px;line-height:1}
+    /* ─── HERO ─── */
+    .hero{position:relative;height:780px;overflow:hidden;background:var(--dark)}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center center}
+    .hero-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,32,.75) 0%,rgba(14,20,32,.48) 26%,rgba(14,20,32,.12) 60%,rgba(14,20,32,.02) 100%)}
+    .hero-c{position:absolute;top:110px;left:50%;transform:translateX(-50%);color:#fff;text-align:center;max-width:900px;width:calc(100% - 48px);padding:0 24px}
+    .hero-c h1{font-family:'Cinzel',serif;font-size:64px;line-height:1.08;margin-bottom:18px;letter-spacing:1px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+    .hero-c p{font-size:18px;line-height:1.65;color:rgba(255,255,255,.92);margin:0 auto 32px;max-width:560px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .btn{display:inline-block;background:var(--amber);color:#fff;padding:13px 28px;font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;border-radius:3px;transition:background .2s,transform .15s}
+    .btn:hover{background:var(--gold);transform:translateY(-1px)}
+    .btn-o{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff}
+    .btn-o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+    /* ─── SECTIONS ─── */
+    .sec-h{text-align:center;margin-bottom:50px}
+    .eyebrow{font-size:11px;letter-spacing:3.5px;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:10px}
+    .sec-h h2{font-family:'Cinzel',serif;font-size:36px;color:var(--dark);margin-bottom:12px;line-height:1.2}
+    .sec-h p{font-size:15.5px;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.75}
+    .sec-div{width:48px;height:3px;background:var(--amber);margin:16px auto 0;border-radius:2px}
+    /* ─── ABOUT ─── */
+    .about{padding:80px 72px;background:var(--white)}
+    .about-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .about-txt h2{font-family:'Cinzel',serif;font-size:36px;color:var(--dark);line-height:1.2;margin-bottom:14px}
+    .about-txt .lead{font-size:16px;color:var(--amber);font-weight:600;margin-bottom:16px}
+    .about-txt p{font-size:15.5px;line-height:1.8;color:var(--muted);margin-bottom:14px}
+    .about-addr{background:var(--bg);padding:18px 24px;border-left:3px solid var(--blue);margin-top:24px;font-size:14.5px;color:var(--text);line-height:1.7}
+    .about-addr strong{color:var(--dark);display:block;margin-bottom:3px}
+    .about-photos{display:block}
+    .about-photos img{width:100%;height:480px;object-fit:cover;border-radius:3px}
+    /* ─── CATEGORIES ─── */
+    .cats{padding:80px 72px;background:var(--bg)}
+    .cats-in{max-width:1120px;margin:0 auto}
+    .cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .cat-c{position:relative;overflow:hidden;border-radius:3px;height:290px;cursor:pointer}
+    .cat-c img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.cat-c:hover img{transform:scale(1.07)}
+    .cat-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(28,37,54,.75) 0%,rgba(28,37,54,0) 45%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px;transition:background .3s}
+    .cat-c:hover .cat-ov{background:linear-gradient(to top,rgba(28,37,54,.85) 0%,rgba(28,37,54,.1) 55%)}
+    .cat-ov h3{font-family:'Cinzel',serif;font-size:18px;color:#fff;margin-bottom:4px}
+    .cat-cnt{font-size:12px;color:var(--gold);letter-spacing:.5px}
+    .cat-arr{display:inline-block;margin-top:10px;color:#fff;font-size:17px;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+    .cat-c:hover .cat-arr{opacity:1;transform:translateX(0)}
+    /* ─── TENANT DIR ─── */
+    .tenants{padding:80px 72px;background:var(--white)}
+    .ten-in{max-width:1120px;margin:0 auto}
+    .ten-fil{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:42px}
+    .fbtn{padding:7px 20px;font-size:12px;font-weight:500;letter-spacing:.4px;border:1.5px solid #c8c5c0;background:#fff;color:var(--text);cursor:pointer;border-radius:20px;transition:all .2s;font-family:'Work Sans',sans-serif}
+    .fbtn:hover,.fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .ten-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+    .t-card{background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 2px 10px rgba(28,37,54,.07);transition:transform .25s,box-shadow .25s;border:1px solid #e0ddd8}
+    .t-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(28,37,54,.12)}
+    .t-logo{height:160px;display:flex;align-items:center;justify-content:center;padding:12px;border-bottom:1px solid #e0ddd8;position:relative;overflow:hidden;background:#fff}
+    .t-logo img{width:100%;height:100%;object-fit:contain;border-radius:2px}
+    .t-body{padding:20px}
+    .t-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+    .t-tag.dining{color:var(--amber)}.t-tag.medical{color:var(--blue)}.t-tag.retail{color:#2a7a5a}.t-tag.services{color:#7a6a3a}
+    .t-body h3{font-family:'Cinzel',serif;font-size:17px;color:var(--dark);margin-bottom:8px;line-height:1.3}
+    .t-body p{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:14px}
+    .t-phone{font-size:13.5px;color:var(--text);margin-bottom:10px}
+    .t-phone a{color:var(--blue);transition:color .2s}.t-phone a:hover{color:var(--amber)}
+    .t-links{display:flex;gap:7px;flex-wrap:wrap}
+    .tl{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:500;color:var(--blue-dk);border:1.5px solid #b0bfce;padding:4px 12px;border-radius:2px;transition:all .2s}
+    .tl:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .tl.fb{border-color:#1877f2;color:#1877f2}.tl.fb:hover{background:#1877f2;color:#fff}
+    .tl.ig{border-color:#c13584;color:#c13584}.tl.ig:hover{background:#c13584;color:#fff}
+    /* ─── GALLERY ─── */
+    .gallery{padding:80px 72px;background:var(--bg)}
+    .gal-in{max-width:1120px;margin:0 auto}
+    .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .g-i{overflow:hidden;position:relative;cursor:pointer;border-radius:3px;aspect-ratio:4/3}
+    .g-i img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.g-i:hover img{transform:scale(1.06)}
+    .g-ov{position:absolute;inset:0;background:rgba(28,37,54,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+    .g-i:hover .g-ov{background:rgba(28,37,54,.2)}
+    .g-zoom{color:#fff;font-size:28px;opacity:0;transition:opacity .3s;text-shadow:0 2px 8px rgba(0,0,0,.4)}.g-i:hover .g-zoom{opacity:1}
+    /* Lightbox */
+    .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+    .lb-close{position:absolute;top:20px;right:28px;color:#fff;font-size:36px;cursor:pointer;background:none;border:none;opacity:.7;transition:opacity .2s;z-index:10000}.lb-close:hover{opacity:1}
+    .lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:40px;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10000}
+    .lb-prev:hover,.lb-next:hover{background:rgba(255,255,255,.25)}
+    .lb-prev{left:20px}.lb-next{right:20px}
+    .lb-count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:13px;letter-spacing:1px}
+    /* ─── PARKING ─── */
+    .parking{padding:80px 72px;background:var(--white)}
+    .parking-in{max-width:1120px;margin:0 auto}
+    .parking-content{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+    .parking-img{border-radius:3px;overflow:hidden;box-shadow:0 4px 20px rgba(28,37,54,.1)}
+    .parking-img img{width:100%;height:auto;display:block}
+    .parking-txt p{font-size:15.5px;line-height:1.8;color:var(--muted);margin-bottom:18px}
+    .parking-txt a:not(.btn){color:var(--blue);font-weight:600;transition:color .2s}.parking-txt a:not(.btn):hover{color:var(--amber)}
+    .parking-txt .btn{margin-top:8px}
+    /* ─── CONTACT ─── */
+    .contact{padding:80px 72px;background:var(--white)}
+    .contact-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+    .contact-info .sec-h{text-align:left;margin-bottom:32px}
+    .contact-info .sec-div{margin:14px 0 0}
+    .ct-block{margin-top:28px;font-size:15.5px;line-height:1.9;color:var(--text)}
+    .ct-block strong{display:block;font-family:'Cinzel',serif;font-size:20px;color:var(--dark);margin-bottom:8px}
+    .ct-block a{color:var(--blue);transition:color .2s}.ct-block a:hover{color:var(--amber)}
+    .ct-map{border-radius:3px;overflow:hidden;box-shadow:0 4px 20px rgba(28,37,54,.1)}
+    /* ─── FOOTER ─── */
+    .footer{background:var(--dark);color:rgba(255,255,255,.62);padding:58px 72px 28px}
+    .ft-in{max-width:1120px;margin:0 auto}
+    .ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:24px}
+    .ft-brand p{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.45);margin-top:14px}
+    .ft-col h4{font-family:'Cinzel',serif;font-size:12px;color:var(--cream);letter-spacing:1px;margin-bottom:16px;text-transform:uppercase}
+    .ft-col ul{list-style:none}.ft-col li{margin-bottom:10px}
+    .ft-col a{font-size:13.5px;color:rgba(255,255,255,.5);transition:color .2s}.ft-col a:hover{color:var(--gold)}
+    .ft-bot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:8px}
+    .ft-logo{height:180px;width:auto;opacity:.9}
+    .easter{color:inherit!important;text-decoration:none!important;cursor:text}.easter:hover{cursor:pointer;text-decoration:underline!important}
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1020px){.about-in{grid-template-columns:1fr;gap:32px}}
+    @media(max-width:900px){
+      .topbar{padding:7px 24px;font-size:12px}
+      .header{padding:12px 24px}
+      .logo-crop{height:58px}.logo-img{height:78px}
+      .nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:16px 24px;border-top:1px solid #ddd9d4;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+      .nav.open{display:flex}.nav .cta{margin-left:0;margin-top:6px;text-align:center}
+      .nav-tog{display:block}
+      .hero{height:500px}.hero-c{top:70px}.hero-c h1{font-size:40px}
+      .about,.cats,.tenants,.gallery,.parking,.contact{padding:56px 24px}
+      .parking-content{grid-template-columns:1fr;gap:32px}
+      .cats-grid{grid-template-columns:1fr 1fr}
+      .ten-grid{grid-template-columns:1fr 1fr}
+      .gal-grid{grid-template-columns:1fr 1fr}
+      .contact-in{grid-template-columns:1fr;gap:40px}
+      .footer{padding:44px 24px 20px}.ft-top{grid-template-columns:1fr 1fr;gap:28px}
+    }
+    @media(max-width:600px){
+      .topbar{display:none}.lang-mob{display:inline-block;margin-top:6px}.hero{height:380px}
+      .hero-c{top:54px}.hero-c h1{font-size:30px}.hero-c p{font-size:14.5px}
+      .cats-grid{gap:12px}.cat-c{height:210px}
+      .ten-grid{grid-template-columns:1fr}
+      .gal-grid{grid-template-columns:1fr}
+      .ft-top{grid-template-columns:1fr;gap:24px}.ft-bot{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>1111-1161 East Washington Avenue, Escondido, CA 92025</span>
+  <div class="topbar-r">
+    <a href="tel:8584725912">858-472-5912</a>
+    <a href="mailto:jim@washingtonsquareshopping.com">jim@washingtonsquareshopping.com</a>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()" title="Traducir al Espa&ntilde;ol">Espa&ntilde;ol</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <a href="#home" class="logo-w">
+    <div class="logo-crop"><img src="Photos/Logo/Logo V2.jpg" alt="Washington Square logo" class="logo-img"></div>
+    <div class="logo-t"><div class="n">Washington Square</div><div class="s">Shopping Center</div></div>
+  </a>
+  <button class="nav-tog" id="navTog" aria-label="Menu">&#9776;</button>
+  <nav class="nav" id="mainNav">
+    <a href="#home" data-i18n="nav.home">Home</a><a href="#about" data-i18n="nav.about">About</a><a href="#tenants" data-i18n="nav.tenants">Tenants</a>
+    <a href="#gallery" data-i18n="nav.gallery">Gallery</a><a href="map.html" data-i18n="nav.map">Map</a><a href="#parking" data-i18n="nav.parking">Parking</a><a href="#contact" class="cta" data-i18n="nav.contact">Contact Us</a>
+    <button class="lang-btn lang-mob" id="langBtnMob" onclick="toggleLang()" title="Traducir al Espa&ntilde;ol">Espa&ntilde;ol</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="Photos/2026-04-14%20Insight%20Photos/048_1111_e_washington_ave_web_2_hero.jpg" alt="Washington Square aerial view" loading="eager"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-c">
+    <h1>Washington Square</h1>
+    <p data-i18n="hero.sub">Your go-to destination for dining, healthcare, grocery, and everyday services.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-in">
+    <div class="about-txt">
+      <h2 data-i18n="about.title">A Community Gathering Place</h2>
+      <p class="lead" data-i18n="about.lead">Serving Escondido Since 1979</p>
+      <p data-i18n="about.p1">Washington Square Shopping Center is a landmark neighborhood retail center at the corner of E Washington Ave and N Ash St in Escondido, providing a welcoming environment for shoppers, patients, and families.</p>
+      <p data-i18n="about.p2">With ample free parking, our center is home to a diverse mix of dining, medical, grocery, retail, and community businesses — making everyday errands easier and more enjoyable.</p>
+      <div class="about-addr">
+        <strong>Washington Square Shopping Center</strong>
+        1111-1161 East Washington Avenue<br>Escondido, CA 92025
+      </div>
+    </div>
+    <div class="about-photos">
+      <img src="Photos/2026-04-14%20Insight%20Photos/039_1111_e_washington_ave_web_2.jpg" alt="Washington Square clock tower with hills" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- TENANT DIRECTORY -->
+<section class="tenants" id="tenants">
+  <div class="ten-in">
+    <div class="sec-h"><div class="eyebrow" data-i18n="ten.eye">Tenant Directory</div><h2 data-i18n="ten.title">Tenant Directory</h2><p data-i18n="ten.sub">Browse by category or explore all of our tenants below.</p><div class="sec-div"></div></div>
+    <div class="ten-fil">
+      <button class="fbtn on" onclick="filt('all',this)" data-i18n="fil.all">All</button>
+      <button class="fbtn" onclick="filt('dining',this)" data-i18n="fil.dining">Dining</button>
+      <button class="fbtn" onclick="filt('medical',this)" data-i18n="fil.medical">Medical &amp; Health</button>
+      <button class="fbtn" onclick="filt('retail',this)" data-i18n="fil.retail">Retail &amp; Grocery</button>
+      <button class="fbtn" onclick="filt('services',this)" data-i18n="fil.services">Services &amp; Community</button>
+    </div>
+    <div class="ten-grid" id="tGrid">
+
+      <!-- ROUND TABLE PIZZA -->
+      <article class="t-card" data-cat="dining">
+        <div class="t-logo"><img src="Photos/tenant-logos/round-table-pizza.svg" alt="Round Table Pizza logo"></div>
+        <div class="t-body"><div class="t-tag dining" data-i18n="tag.dining">Dining</div><h3>Round Table Pizza</h3><p data-i18n="desc.rtp">Hand-tossed pizzas, wings, salads, and cold beverages in a family-friendly setting.</p>
+          <div class="t-phone"><a href="tel:7604890191">(760) 489-0191</a></div>
+          <div class="t-links"><a class="tl" href="https://www.roundtablepizza.com" target="_blank" rel="noopener">Website</a><a class="tl fb" href="https://www.facebook.com/RoundTablePizza" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/roundtablepizza" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- DONUTGRAM -->
+      <article class="t-card" data-cat="dining">
+        <div class="t-logo"><img src="Photos/tenant-logos/donutgram.svg" alt="Donutgram logo"></div>
+        <div class="t-body"><div class="t-tag dining" data-i18n="tag.dining2">Dining</div><h3>Donutgram</h3><p data-i18n="desc.dg">Fresh-baked donuts, coffee, and breakfast treats made daily — a neighborhood favorite.</p>
+          <div class="t-phone"><a href="tel:7609752329">(760) 975-2329</a></div>
+          <div class="t-links"><a class="tl" href="https://donutgram.square.site" target="_blank" rel="noopener">Website</a><a class="tl fb" href="https://www.facebook.com/donutgramco/" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/donutgramco/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- TREBOL MEXICAN RESTAURANT -->
+      <article class="t-card" data-cat="dining">
+        <div class="t-logo"><img src="Photos/tenant-logos/trebol.svg" alt="Trebol Mexican Restaurant logo"></div>
+        <div class="t-body"><div class="t-tag dining" data-i18n="tag.dining3">Dining</div><h3>Trebol Mexican Restaurant</h3><p data-i18n="desc.trebol">Authentic tacos, burritos, and homestyle plates prepared fresh daily with bold flavors.</p>
+          <div class="t-phone"><a href="tel:4422488141">(442) 248-8141</a></div>
+          <div class="t-links"><a class="tl fb" href="https://www.facebook.com/p/Trebol-Mexican-Restaurant-100074052012764/" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/trebolrestaurantinc/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- MARISCOS MAZATLAN AND CAFE -->
+      <article class="t-card" data-cat="dining">
+        <div class="t-logo"><img src="Photos/tenant-logos/mariscos-mazatlan.svg" alt="Mariscos Mazatlan and Cafe logo"></div>
+        <div class="t-body"><div class="t-tag dining" data-i18n="tag.dining4">Dining</div><h3>Mariscos Mazatlan and Caf&eacute;</h3><p data-i18n="desc.maris">Fresh seafood, traditional Mexican plates, and caf&eacute; beverages in a welcoming atmosphere.</p>
+          <div class="t-phone"><a href="tel:6197943679">(619) 794-3679</a></div>
+          <div class="t-links"><a class="tl fb" href="https://www.facebook.com/mariscosmazatlan1111" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/mariscosmazatlanescondido/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- DAP HEALTH -->
+      <article class="t-card" data-cat="medical">
+        <div class="t-logo"><img src="Photos/tenant-logos/dap-health.svg" alt="DAP Health logo"></div>
+        <div class="t-body"><div class="t-tag medical" data-i18n="tag.med1">Medical &amp; Health</div><h3>DAP Health</h3><p data-i18n="desc.dap">Comprehensive primary care, behavioral health, and community wellness programs.</p>
+          <div class="t-phone"><a href="tel:7603232118">(760) 323-2118</a></div>
+          <div class="t-links"><a class="tl" href="https://daphealth.org" target="_blank" rel="noopener">Website</a><a class="tl fb" href="https://www.facebook.com/DAPHealth" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/daphealth" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- EXPRESS PHARMACY -->
+      <article class="t-card" data-cat="medical">
+        <div class="t-logo"><img src="Photos/tenant-logos/express-pharmacy.svg" alt="Express Pharmacy logo"></div>
+        <div class="t-body"><div class="t-tag medical" data-i18n="tag.med2">Medical &amp; Health</div><h3>Express Pharmacy</h3><p data-i18n="desc.pharm">Convenient prescription services, over-the-counter medications, and personalized pharmacy care.</p>
+          <div class="t-phone"><a href="tel:7607557880">(760) 755-7880</a></div>
+          <div class="t-links"><a class="tl fb" href="https://www.facebook.com/p/Express-Pharmacy-Escondido-61574592313285/" target="_blank" rel="noopener">Facebook</a></div>
+        </div>
+      </article>
+
+      <!-- GARDEN PICK MARKET -->
+      <article class="t-card" data-cat="retail">
+        <div class="t-logo"><img src="Photos/tenant-logos/garden-pick-market.svg" alt="Garden Pick Market logo"></div>
+        <div class="t-body"><div class="t-tag retail" data-i18n="tag.ret1">Retail &amp; Grocery</div><h3>Garden Pick Market</h3><p data-i18n="desc.garden">Fresh produce, pantry staples, prepared foods, and everyday household essentials.</p>
+          <div class="t-phone"><a href="tel:7602335688">(760) 233-5688</a></div>
+          <div class="t-links"><a class="tl" href="https://gardenpickmarket.com/" target="_blank" rel="noopener">Website</a><a class="tl fb" href="https://www.facebook.com/p/Garden-Pick-Market-Escondido-100076273128011/" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/gardenpickmarket/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- LENA'S LIQUOR -->
+      <article class="t-card" data-cat="retail">
+        <div class="t-logo"><img src="Photos/tenant-logos/lenas-liquor.svg" alt="Lena's Liquor and Market logo"></div>
+        <div class="t-body"><div class="t-tag retail" data-i18n="tag.ret2">Retail &amp; Grocery</div><h3>Lena's Liquor &amp; Market</h3><p data-i18n="desc.lenas">Beer, wine, spirits, snacks, and convenience items with friendly service.</p>
+          <div class="t-phone"><a href="tel:7607452673">(760) 745-2673</a></div>
+          <div class="t-links"><a class="tl fb" href="https://www.facebook.com/LenasLiquorStore/" target="_blank" rel="noopener">Facebook</a><a class="tl ig" href="https://www.instagram.com/lenas_liquor/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- MONTE DE PIEDAD -->
+      <article class="t-card" data-cat="retail">
+        <div class="t-logo"><img src="Photos/tenant-logos/monte-de-piedad.svg" alt="Monte de Piedad logo"></div>
+        <div class="t-body"><div class="t-tag retail" data-i18n="tag.ret3">Retail</div><h3>Monte de Piedad</h3><p data-i18n="desc.monte">Full-service pawn shop — collateral loans, gold buying, electronics, jewelry, and tools.</p>
+          <div class="t-phone"><a href="tel:7604805604">(760) 480-5604</a></div>
+          <div class="t-links"><a class="tl" href="https://www.montedepiedad.com" target="_blank" rel="noopener">Website</a><a class="tl" href="https://www.facebook.com/p/Monte-de-Piedad-100067433913992/" target="_blank" rel="noopener">Facebook</a><a class="tl" href="https://www.instagram.com/montedepiedad_sd/" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+      </article>
+
+      <!-- FARMERS INSURANCE -->
+      <article class="t-card" data-cat="services">
+        <div class="t-logo"><img src="Photos/tenant-logos/farmers-insurance.svg" alt="Farmer's Insurance logo"></div>
+        <div class="t-body"><div class="t-tag services" data-i18n="tag.svc1">Services</div><h3>Farmer's Insurance</h3><p data-i18n="desc.farmers">Personalized auto, home, life, and business insurance from your local Farmers agent.</p>
+          <div class="t-phone"><a href="tel:7604809200">(760) 480-9200</a></div>
+          <div class="t-links"><a class="tl" href="https://www.farmers.com" target="_blank" rel="noopener">Website</a></div>
+        </div>
+      </article>
+
+      <!-- POLO LOCKSMITH -->
+      <article class="t-card" data-cat="services">
+        <div class="t-logo"><img src="Photos/tenant-logos/locksmith.svg" alt="Polo Locksmith logo"></div>
+        <div class="t-body"><div class="t-tag services" data-i18n="tag.svc2">Services</div><h3>Polo Locksmith</h3><p data-i18n="desc.lock">Key cutting, lock installation, rekeying, and emergency lockout services.</p>
+          <div class="t-phone"><a href="tel:7603909675">(760) 390-9675</a></div>
+          <div class="t-links"><a class="tl fb" href="https://www.facebook.com/pololocksmith/" target="_blank" rel="noopener">Facebook</a></div>
+        </div>
+      </article>
+
+      <!-- TEMPLO PENTECOSTES -->
+      <article class="t-card" data-cat="services">
+        <div class="t-logo"><img src="Photos/tenant-logos/templo-pentecostes.svg" alt="Templo Pentecostes La Hermosa logo"></div>
+        <div class="t-body"><div class="t-tag services" data-i18n="tag.comm">Community</div><h3>Templo Pentecostes La Hermosa</h3><p data-i18n="desc.templo">A welcoming congregation serving Escondido through worship, outreach, and community programs.</p>
+          <div class="t-phone"><a href="tel:7604898182">(760) 489-8182</a></div>
+          <div class="t-links"></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gal-in">
+    <div class="sec-h"><div class="eyebrow" data-i18n="gal.eye">Photo Gallery</div><h2>Washington Square</h2><p data-i18n="gal.sub">A beautiful, well-maintained center in the heart of Escondido.</p><div class="sec-div"></div></div>
+    <div class="gal-grid" id="galGrid">
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/002_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/003_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/004_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/005_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/007_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/008_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/009_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/010_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/011_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/012_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/013_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/015_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/017_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/018_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/019_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/021_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/022_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/023_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/024_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/025_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/027_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/028_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/029_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/030_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/031_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/033_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/034_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/035_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/036_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/039_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/040_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/044_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/046_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/047_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/050_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/051_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/052_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+      <div class="g-i"><img src="Photos/2026-04-14%20Insight%20Photos/Photo%20Gallery/053_1111_e_washington_ave_web_2.jpg" alt="Washington Square" loading="lazy"><div class="g-ov"><span class="g-zoom">&#x2922;</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">&times;</button>
+  <button class="lb-prev" id="lbPrev">&#8249;</button>
+  <button class="lb-next" id="lbNext">&#8250;</button>
+  <img src="" alt="" id="lbImg">
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- PARKING -->
+<section class="parking" id="parking">
+  <div class="parking-in">
+    <div class="sec-h"><div class="eyebrow" data-i18n="park.eye">Parking Information</div><h2 data-i18n="park.title">Parking</h2><div class="sec-div"></div></div>
+    <div class="parking-content">
+      <div class="parking-img">
+        <img src="Photos/2026-04-14%20Insight%20Photos/049_1111_e_washington_ave_web_2.jpg" alt="Washington Square parking aerial" loading="lazy">
+      </div>
+      <div class="parking-txt">
+        <p data-i18n="park.p1">Unauthorized vehicles left at Washington Square overnight are towed away by <a href="https://www.alstowingescondido.com/" target="_blank" rel="noopener">Al's Towing</a>.</p>
+        <p data-i18n="park.p2">If you live in the area and need a place to park your car overnight, we would like to accommodate you. Spaces are available to rent overnight on a case by case basis.</p>
+        <a href="#contact" class="btn" data-i18n="park.btn">Contact Us to Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-in">
+    <div class="contact-info">
+      <div class="sec-h" style="text-align:left">
+        <div class="eyebrow" data-i18n="ct.eye">Get In Touch</div>
+        <h2 data-i18n="ct.title">Contact Us</h2>
+        <p data-i18n="ct.sub">Comments, questions, concerns or compliments? We'd love to hear from you.</p>
+        <div class="sec-div" style="margin:14px 0 0"></div>
+      </div>
+      <div class="ct-block">
+        <strong>Jim Dickson</strong>
+        1111-1161 East Washington Avenue<br>
+        Escondido, CA 92025<br><br>
+        <a href="tel:8584725912">858-472-5912</a><br>
+        <a href="mailto:jim@washingtonsquareshopping.com">jim@washingtonsquareshopping.com</a>
+      </div>
+    </div>
+    <div class="ct-map">
+      <iframe src="https://maps.google.com/maps?q=1111+E+Washington+Ave,+Escondido,+CA+92025&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="440" style="border:0" allowfullscreen loading="lazy" title="Washington Square location"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#home" class="logo-w">
+          <img src="Photos/Logo/Logo V2.jpg" alt="Washington Square logo" class="ft-logo">
+          <div class="logo-t"><div class="n" style="color:var(--cream)">Washington Square</div><div class="s">Shopping Center</div></div>
+        </a>
+        <p data-i18n="ft.desc">A neighborhood retail center serving Escondido since <a href="https://www.youtube.com/watch?v=4aeETEoNfOg&t=15s" target="_blank" rel="noopener" class="easter">1979</a>.</p>
+      </div>
+      <div class="ft-col"><h4 data-i18n="ft.nav">Navigate</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#tenants">Tenants</a></li><li><a href="#gallery">Gallery</a></li><li><a href="map.html">Map</a></li><li><a href="#parking" data-i18n="ft.parking">Parking</a></li><li><a href="#contact" data-i18n="ft.contact">Contact</a></li></ul></div>
+      <div class="ft-col"><h4 data-i18n="ft.tenants">Tenants</h4><ul><li><a href="#tenants">Round Table Pizza</a></li><li><a href="#tenants">Donutgram</a></li><li><a href="#tenants">Trebol Mexican Restaurant</a></li><li><a href="#tenants">Mariscos Mazatlan</a></li><li><a href="#tenants">DAP Health</a></li><li><a href="#tenants">Express Pharmacy</a></li><li><a href="#tenants">Garden Pick Market</a></li><li><a href="#tenants">Lena's Liquor</a></li><li><a href="#tenants">Monte de Piedad</a></li><li><a href="#tenants">Farmer's Insurance</a></li><li><a href="#tenants">Polo Locksmith</a></li><li><a href="#tenants">Templo Pentecostes</a></li></ul></div>
+      <div class="ft-col"><h4 data-i18n="ft.cthead">Contact</h4><ul><li><a href="tel:8584725912">858-472-5912</a></li><li><a href="mailto:jim@washingtonsquareshopping.com" data-i18n="ft.email">jim@washingtonsquareshopping.com</a></li><li><a href="https://maps.google.com/?q=1111+E+Washington+Ave+Escondido+CA" target="_blank" rel="noopener" data-i18n="ft.dir">Directions</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><span>&copy; 2025 Washington Square Shopping Center. All rights reserved.</span><span>1111-1161 E. Washington Ave, Escondido, CA 92025</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ── Tenant Filter ── */
+  window.filt=function(cat,btn){
+    document.querySelectorAll('.t-card').forEach(function(c){c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none'});
+    document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('on')});
+    if(btn)btn.classList.add('on');
+    if(cat!=='all')document.getElementById('tenants').scrollIntoView({behavior:'smooth'});
+  };
+
+  /* ── Mobile Nav ── */
+  var tog=document.getElementById('navTog'),nav=document.getElementById('mainNav');
+  tog.onclick=function(){nav.classList.toggle('open')};
+  nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){nav.classList.remove('open')}});
+
+  /* ── Scroll Effects ── */
+  var hdr=document.getElementById('header'),isScrolled=false;
+  window.addEventListener('scroll',function(){var y=window.scrollY;if(!isScrolled&&y>80){isScrolled=true;hdr.classList.add('scrolled')}else if(isScrolled&&y<20){isScrolled=false;hdr.classList.remove('scrolled')}},{passive:true});
+  var secs=document.querySelectorAll('section[id]'),navA=document.querySelectorAll('.nav a:not(.cta)');
+  window.addEventListener('scroll',function(){var top=window.scrollY+120;secs.forEach(function(s){if(s.offsetTop<=top&&s.offsetTop+s.offsetHeight>top)navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+s.id)})})},{passive:true});
+
+  /* ── Spanish Translation ── */
+  var es={
+    'nav.home':'Inicio','nav.about':'Acerca','nav.tenants':'Inquilinos','nav.gallery':'Galer\u00eda','nav.contact':'Cont\u00e1ctenos',
+    'hero.sub':'Su destino preferido para restaurantes, salud, supermercado y servicios diarios.',
+    'hero.btn1':'Explorar Negocios','hero.btn2':'C\u00f3mo Llegar',
+    'about.title':'Un Lugar de Encuentro Comunitario','about.lead':'Sirviendo a Escondido Desde 1979',
+    'about.p1':'Washington Square Shopping Center es un emblem\u00e1tico centro comercial de vecindario en la esquina de E Washington Ave y N Ash St en Escondido, ofreciendo un ambiente acogedor para compradores, pacientes y familias.',
+    'about.p2':'Con amplio estacionamiento gratuito, nuestro centro alberga una diversa mezcla de restaurantes, servicios m\u00e9dicos, supermercado, tiendas y negocios comunitarios \u2014 haciendo las compras diarias m\u00e1s f\u00e1ciles y agradables.',
+    'cats.eye':'Explore Nuestros Negocios','cats.title':'Algo para Todos',
+    'cats.sub':'Restaurantes, salud, supermercado, tiendas y servicios \u2014 Washington Square tiene lo que su familia necesita.',
+    'cat.dining':'Restaurantes','cat.dining.cnt':'4 Ubicaciones',
+    'cat.medical':'M\u00e9dico y Salud','cat.medical.cnt':'2 Ubicaciones',
+    'cat.retail':'Tiendas y Supermercado','cat.retail.cnt':'3 Ubicaciones',
+    'cat.services':'Servicios y Comunidad','cat.services.cnt':'3 Ubicaciones',
+    'ten.eye':'Directorio de Negocios','ten.title':'Directorio de Negocios',
+    'ten.sub':'Explore por categor\u00eda o vea todos nuestros negocios a continuaci\u00f3n.',
+    'fil.all':'Todos','fil.dining':'Restaurantes','fil.medical':'M\u00e9dico y Salud','fil.retail':'Tiendas y Supermercado','fil.services':'Servicios y Comunidad',
+    'tag.dining':'Restaurantes','tag.dining2':'Restaurantes','tag.dining3':'Restaurantes','tag.dining4':'Restaurantes',
+    'tag.med1':'M\u00e9dico y Salud','tag.med2':'M\u00e9dico y Salud',
+    'tag.ret1':'Tiendas y Supermercado','tag.ret2':'Tiendas y Supermercado','tag.ret3':'Tiendas',
+    'tag.svc1':'Servicios','tag.svc2':'Servicios','tag.comm':'Comunidad',
+    'desc.rtp':'Pizzas artesanales, alitas, ensaladas y bebidas fr\u00edas en un ambiente familiar.',
+    'desc.dg':'Donas reci\u00e9n horneadas, caf\u00e9 y delicias para el desayuno hechas a diario \u2014 un favorito del vecindario.',
+    'desc.trebol':'Tacos aut\u00e9nticos, burritos y platos caseros preparados frescos a diario con sabores audaces.',
+    'desc.maris':'Mariscos frescos, platos tradicionales mexicanos y bebidas de caf\u00e9 en un ambiente acogedor.',
+    'desc.dap':'Atenci\u00f3n primaria integral, salud conductual y programas de bienestar comunitario.',
+    'desc.pharm':'Servicios de recetas convenientes, medicamentos sin receta y atenci\u00f3n farmac\u00e9utica personalizada.',
+    'desc.garden':'Productos frescos, productos b\u00e1sicos de despensa, comidas preparadas y art\u00edculos esenciales del hogar.',
+    'desc.lenas':'Cerveza, vino, licores, botanas y art\u00edculos de conveniencia con un servicio amable.',
+    'desc.monte':'Casa de empe\u00f1o \u2014 pr\u00e9stamos con garant\u00eda, compra de oro, electr\u00f3nica, joyer\u00eda y herramientas.',
+    'desc.farmers':'Seguros personalizados de auto, hogar, vida y negocio con su agente local de Farmers.',
+    'desc.lock':'Duplicado de llaves, instalaci\u00f3n de cerraduras, cambio de combinaci\u00f3n y servicios de emergencia.',
+    'desc.templo':'Una congregaci\u00f3n acogedora que sirve a Escondido a trav\u00e9s de la adoraci\u00f3n, el alcance y programas comunitarios.',
+    'gal.eye':'Galer\u00eda de Fotos','gal.sub':'Un centro hermoso y bien mantenido en el coraz\u00f3n de Escondido.',
+    'nav.map':'Mapa','nav.parking':'Estacionamiento','ft.parking':'Estacionamiento',
+    'park.eye':'Informaci\u00f3n de Estacionamiento','park.title':'Estacionamiento',
+    'park.p1':'Los autos no autorizados que permanezcan en Washington Square durante la noche ser\u00e1n remolcados por <a href="https://www.alstowingescondido.com/" target="_blank" rel="noopener">Al\'s Towing</a>.',
+    'park.p2':'Si vive en el \u00e1rea y necesita un lugar para estacionar su auto durante la noche, nos gustar\u00eda ayudarle. Hay espacios disponibles para rentar por la noche, caso por caso.',
+    'park.btn':'Cont\u00e1ctenos para M\u00e1s Informaci\u00f3n',
+    'ct.eye':'P\u00f3ngase en Contacto','ct.title':'Cont\u00e1ctenos',
+    'ct.sub':'\u00bfComentarios, preguntas, inquietudes o elogios? Nos encantar\u00eda saber de usted.',
+    'ft.desc':'Un centro comercial de vecindario sirviendo a Escondido desde <a href="https://www.youtube.com/watch?v=4aeETEoNfOg&t=15s" target="_blank" rel="noopener" class="easter">1979</a>.',
+    'ft.nav':'Navegar','ft.tenants':'Negocios','ft.cthead':'Contacto',
+    'ft.email':'Correo a Jim Dickson','ft.dir':'Direcciones','ft.contact':'Contacto'
+  };
+  var en={},lang='en';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){en[el.getAttribute('data-i18n')]=el.innerHTML;});
+
+  window.toggleLang=function(){
+    lang=(lang==='en')?'es':'en';
+    var dict=(lang==='es')?es:en;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(dict[k])el.innerHTML=dict[k];
+    });
+    var btns=document.querySelectorAll('.lang-btn');
+    btns.forEach(function(b){
+      b.textContent=(lang==='es')?'English':'Espa\u00f1ol';
+      b.title=(lang==='es')?'Translate to English':'Traducir al Espa\u00f1ol';
+    });
+    document.documentElement.lang=lang;
+  };
+
+  /* ── Lightbox ── */
+  var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCount=document.getElementById('lbCount');
+  var gItems=document.querySelectorAll('.g-i'),gi=0;
+  function lbOpen(i){
+    gi=i;
+    lbImg.src=gItems[gi].querySelector('img').src;
+    lbImg.alt=gItems[gi].querySelector('img').alt;
+    lbCount.textContent=(gi+1)+' / '+gItems.length;
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function lbCloseF(){lb.classList.remove('open');document.body.style.overflow=''}
+  function lbNav(dir){gi=(gi+dir+gItems.length)%gItems.length;lbImg.src=gItems[gi].querySelector('img').src;lbImg.alt=gItems[gi].querySelector('img').alt;lbCount.textContent=(gi+1)+' / '+gItems.length;}
+  gItems.forEach(function(item,i){item.onclick=function(){lbOpen(i)}});
+  document.getElementById('lbClose').onclick=lbCloseF;
+  document.getElementById('lbPrev').onclick=function(){lbNav(-1)};
+  document.getElementById('lbNext').onclick=function(){lbNav(1)};
+  lb.onclick=function(e){if(e.target===lb)lbCloseF()};
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')lbCloseF();
+    if(e.key==='ArrowLeft')lbNav(-1);
+    if(e.key==='ArrowRight')lbNav(1);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Old photos not used by the site
+Photos/2024/
+Photos/2026-04-01/
+
+# Dev files
+.claude/
+parking-verify.html
+serve.ps1
+buildings-only.svg

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#2d6a4f"/>
+  <!-- Trebol/clover shape -->
+  <circle cx="140" cy="40" r="12" fill="#4caf6a" opacity=".6"/>
+  <circle cx="129" cy="52" r="12" fill="#4caf6a" opacity=".6"/>
+  <circle cx="151" cy="52" r="12" fill="#4caf6a" opacity=".6"/>
+  <line x1="140" y1="55" x2="140" y2="72" stroke="#4caf6a" stroke-width="3" stroke-linecap="round"/>
+  <text x="140" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="22" fill="#fff" letter-spacing="1">TREBOL</text>
+  <text x="140" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#a8d8b8" letter-spacing="3">MEXICAN RESTAURANT</text>
+</svg>

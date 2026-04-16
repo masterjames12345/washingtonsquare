@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#1a2e4a"/>
+  <!-- Wine bottle silhouette -->
+  <rect x="134" y="28" width="12" height="6" rx="2" fill="#d4a050"/>
+  <rect x="136" y="34" width="8" height="8" fill="#d4a050"/>
+  <rect x="133" y="42" width="14" height="28" rx="3" fill="#d4a050"/>
+  <!-- Wine glass silhouette -->
+  <ellipse cx="160" cy="42" rx="10" ry="8" fill="none" stroke="#d4a050" stroke-width="1.5"/>
+  <line x1="160" y1="50" x2="160" y2="64" stroke="#d4a050" stroke-width="1.5"/>
+  <line x1="153" y1="64" x2="167" y2="64" stroke="#d4a050" stroke-width="1.5"/>
+  <text x="140" y="92" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="18" fill="#fff" letter-spacing="1">LENA'S</text>
+  <text x="140" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#d4a050" letter-spacing="3">LIQUOR &amp; MARKET</text>
+</svg>

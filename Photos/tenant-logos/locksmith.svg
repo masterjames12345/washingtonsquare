@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#3d4f5f"/>
+  <!-- Key icon -->
+  <circle cx="132" cy="44" r="14" fill="none" stroke="#f0c850" stroke-width="2.5"/>
+  <circle cx="132" cy="44" r="6" fill="#3d4f5f" stroke="#f0c850" stroke-width="1.5"/>
+  <line x1="146" y1="44" x2="172" y2="44" stroke="#f0c850" stroke-width="2.5"/>
+  <line x1="164" y1="44" x2="164" y2="54" stroke="#f0c850" stroke-width="2"/>
+  <line x1="172" y1="44" x2="172" y2="54" stroke="#f0c850" stroke-width="2"/>
+  <text x="140" y="82" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-weight="bold" font-size="20" fill="#fff" letter-spacing="2">POLO</text>
+  <text x="140" y="106" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-weight="bold" font-size="18" fill="#f0c850" letter-spacing="3">LOCKSMITH</text>
+</svg>

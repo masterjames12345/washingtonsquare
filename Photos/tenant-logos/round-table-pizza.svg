@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#8b1a1a"/>
+  <circle cx="140" cy="58" r="36" fill="none" stroke="#f0c850" stroke-width="2.5"/>
+  <circle cx="140" cy="58" r="28" fill="none" stroke="#f0c850" stroke-width="1"/>
+  <!-- Pizza slice -->
+  <path d="M140,38 L155,72 125,72 Z" fill="#f0c850"/>
+  <path d="M140,38 L155,72 125,72 Z" fill="none" stroke="#8b1a1a" stroke-width="0.5"/>
+  <path d="M140,42 L153,70 127,70 Z" fill="#e8b830"/>
+  <!-- Crust arc -->
+  <path d="M125,72 Q140,78 155,72" fill="#d4942a" stroke="#c4841a" stroke-width="0.5"/>
+  <!-- Pepperoni -->
+  <circle cx="140" cy="58" r="3.2" fill="#c0342a"/>
+  <circle cx="134" cy="65" r="2.6" fill="#c0342a"/>
+  <circle cx="147" cy="64" r="2.8" fill="#c0342a"/>
+  <circle cx="140" cy="49" r="2.2" fill="#c0342a"/>
+  <text x="140" y="108" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15" fill="#fff" letter-spacing="1.5">ROUND TABLE</text>
+  <text x="140" y="126" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="18" fill="#f0c850" letter-spacing="3">PIZZA</text>
+</svg>

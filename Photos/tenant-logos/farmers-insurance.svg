@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#b03020"/>
+  <!-- Shield icon -->
+  <path d="M140,24 L160,32 L160,54 Q160,68 140,76 Q120,68 120,54 L120,32Z" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <path d="M140,32 L154,38 L154,54 Q154,64 140,70 Q126,64 126,54 L126,38Z" fill="rgba(255,255,255,.15)"/>
+  <text x="140" y="56" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="14" fill="#fff">F</text>
+  <text x="140" y="98" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="15" fill="#fff" letter-spacing="1">FARMER'S</text>
+  <text x="140" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#f0c8a0" letter-spacing="3">INSURANCE</text>
+</svg>

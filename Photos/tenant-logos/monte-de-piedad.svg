@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#8f5d29"/>
+  <!-- Scales of justice icon -->
+  <line x1="140" y1="26" x2="140" y2="62" stroke="#fff" stroke-width="2"/>
+  <line x1="118" y1="38" x2="162" y2="38" stroke="#fff" stroke-width="2"/>
+  <path d="M112,38 L118,52 L124,38" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <path d="M156,38 L162,52 L168,38" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <ellipse cx="118" cy="52" rx="8" ry="3" fill="none" stroke="#fff" stroke-width="1.2"/>
+  <ellipse cx="162" cy="52" rx="8" ry="3" fill="none" stroke="#fff" stroke-width="1.2"/>
+  <line x1="130" y1="62" x2="150" y2="62" stroke="#fff" stroke-width="2"/>
+  <text x="140" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="#fff" letter-spacing="1">MONTE DE</text>
+  <text x="140" y="108" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="20" fill="#ffe0a8" letter-spacing="3">PIEDAD</text>
+</svg>

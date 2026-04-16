@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#1b4332"/>
+  <!-- Leaf icon -->
+  <path d="M140,28 Q155,32 158,50 Q155,62 140,66 Q125,62 122,50 Q125,32 140,28Z" fill="#4caf6a" opacity=".7"/>
+  <line x1="140" y1="34" x2="140" y2="66" stroke="#1b4332" stroke-width="1.5"/>
+  <line x1="132" y1="42" x2="140" y2="48" stroke="#1b4332" stroke-width="1"/>
+  <line x1="148" y1="42" x2="140" y2="48" stroke="#1b4332" stroke-width="1"/>
+  <line x1="134" y1="52" x2="140" y2="56" stroke="#1b4332" stroke-width="1"/>
+  <line x1="146" y1="52" x2="140" y2="56" stroke="#1b4332" stroke-width="1"/>
+  <text x="140" y="90" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="17" fill="#fff" letter-spacing="1">GARDEN PICK</text>
+  <text x="140" y="112" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#8bc9a0" letter-spacing="4">MARKET</text>
+</svg>

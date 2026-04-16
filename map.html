@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Map | Washington Square Shopping Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Work Sans',sans-serif;color:#2e2820;background:#f8f5f0;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    :root{--dark:#2e2820;--amber:#b87230;--gold:#d4a050;--blue:#4d7fa3;--blue-dk:#2e5f82;--cream:#fffdf9}
+    .header{background:#fff;padding:14px 52px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 1px 8px rgba(0,0,0,.08);border-bottom:1px solid #e8e2da}
+    .logo-w{display:flex;align-items:center;gap:14px;cursor:pointer}
+    .logo-crop{height:60px;overflow:hidden;flex-shrink:0}.logo-img{height:80px;width:auto;display:block}
+    .logo-t .n{font-family:'Cinzel',serif;font-size:16px;letter-spacing:.5px;color:var(--dark);line-height:1.2}
+    .logo-t .s{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--amber);font-weight:500;margin-top:1px}
+    .nav{display:flex;align-items:center;gap:2px}
+    .nav a{color:#4a5568;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:8px 12px;border-radius:2px;transition:color .2s,background .2s}
+    .nav a:hover,.nav a.active{color:var(--blue-dk);background:rgba(77,127,163,.08)}
+    .nav .cta{background:var(--amber);color:#fff!important;padding:9px 18px;border-radius:3px;margin-left:8px}.nav .cta:hover{background:var(--gold)!important}
+    .nav-tog{display:none;background:0;border:0;cursor:pointer;color:var(--dark);font-size:26px;line-height:1}
+    .page{display:flex;height:calc(100vh - 73px);overflow:hidden}
+    .sidebar{width:340px;background:#fff;border-right:1px solid #e8e2da;overflow-y:auto;flex-shrink:0}
+    .sb-head{padding:24px 24px 16px;border-bottom:1px solid #ede7de}
+    .sb-head h1{font-family:'Cinzel',serif;font-size:22px;color:var(--dark);margin-bottom:4px}
+    .sb-head p{font-size:13px;color:#7a6d62}
+    .sb-search{padding:12px 24px;border-bottom:1px solid #ede7de}
+    .sb-search input{width:100%;padding:8px 14px;border:1.5px solid #d0c8bc;border-radius:20px;font-size:13px;font-family:'Work Sans',sans-serif;outline:none;transition:border-color .2s}
+    .sb-search input:focus{border-color:var(--blue)}
+    .sb-list{padding:8px 0}
+    .sb-item{display:flex;align-items:center;gap:14px;padding:12px 24px;cursor:pointer;transition:background .15s;border-left:3px solid transparent}
+    .sb-item:hover,.sb-item.active{background:#f0ece6;border-left-color:var(--amber)}
+    .sb-logo{width:42px;height:42px;border-radius:4px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid #ede7de}
+    .sb-logo img{width:100%;height:100%;object-fit:cover}
+    .sb-info h3{font-family:'Cinzel',serif;font-size:13px;color:var(--dark);line-height:1.3}
+    .sb-info .sb-suite{font-size:11px;color:#7a6d62;margin-top:1px}
+    .sb-info .sb-phone{font-size:11px;color:var(--blue);margin-top:2px}
+    .map-area{flex:1;position:relative;overflow:hidden;background:#eae5dc}
+    .map-container{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+    .map-svg{max-width:100%;max-height:100%;filter:drop-shadow(0 4px 20px rgba(0,0,0,.1))}
+    .bldg{cursor:pointer;transition:opacity .2s}.bldg:hover{opacity:.85}
+    .suite-rect{stroke:#fff;stroke-width:1.2;transition:filter .2s,stroke .2s}
+    .suite-rect:hover{filter:brightness(1.15);stroke:#ffd700;stroke-width:2.5}
+    .slbl{font-family:'Work Sans',sans-serif;font-size:7px;fill:#fff;pointer-events:none;text-anchor:middle;font-weight:600}
+    .slbl-dk{fill:#555}
+    .bldg-label{font-family:'Cinzel',serif;font-size:14px;fill:#5a4f3a;font-weight:700;text-anchor:middle}
+    .street-label{font-family:'Work Sans',sans-serif;font-size:14px;fill:#8a7d6e;font-weight:700;letter-spacing:2px;text-anchor:middle}
+    .pk{fill:#d6d0c6}
+    .drive{fill:#ddd8cf}
+    .road{fill:#c4bdb0}
+    .avail{fill:#c8c0b4;stroke:#a09888;stroke-width:1.5;stroke-dasharray:4,2}
+    .highlight .suite-rect{stroke:#ffd700;stroke-width:3;filter:brightness(1.2)}
+    .map-tip{display:none;position:absolute;background:#fff;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:16px 20px;min-width:230px;z-index:100}
+    .map-tip.show{display:block}
+    .map-tip .tip-logo{width:100%;height:65px;object-fit:contain;margin-bottom:10px;border-radius:3px}
+    .map-tip h3{font-family:'Cinzel',serif;font-size:15px;color:var(--dark);margin-bottom:3px}
+    .map-tip .tip-suite{font-size:12px;color:var(--amber);font-weight:600;margin-bottom:6px}
+    .map-tip .tip-desc{font-size:13px;color:#7a6d62;line-height:1.5;margin-bottom:6px}
+    .map-tip .tip-phone{font-size:13px;color:var(--blue)}
+    .map-tip .tip-links{font-size:12px;margin-top:6px;display:flex;gap:10px}
+    .map-tip .tip-links a{color:var(--blue);text-decoration:none;font-weight:500}
+    .map-tip .tip-links a:hover{text-decoration:underline}
+    .legend{position:absolute;bottom:16px;left:16px;background:rgba(255,255,255,.92);border-radius:6px;padding:14px 18px;font-size:11px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+    .legend h4{font-family:'Cinzel',serif;font-size:11px;margin-bottom:8px;color:var(--dark)}
+    .leg-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+    .leg-dot{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+    @media(max-width:900px){
+      .header{padding:12px 20px}
+      .nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:16px 20px;border-top:1px solid #e8e2da;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+      .nav.open{display:flex}.nav-tog{display:block}
+      .page{flex-direction:column;height:auto}
+      .sidebar{width:100%;max-height:40vh;border-right:none;border-bottom:1px solid #e8e2da}
+      .map-area{min-height:60vh}
+      .legend{display:none}
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo-w">
+    <div class="logo-crop"><img src="Photos/Logo/Logo V2.jpg" alt="Washington Square" class="logo-img"></div>
+    <div class="logo-t"><div class="n">Washington Square</div><div class="s">Shopping Center</div></div>
+  </a>
+  <button class="nav-tog" id="navTog" aria-label="Menu">&#9776;</button>
+  <nav class="nav" id="mainNav">
+    <a href="index.html">Home</a><a href="index.html#about">About</a><a href="index.html#tenants">Tenants</a>
+    <a href="index.html#gallery">Gallery</a><a href="map.html" class="active">Map</a>
+    <a href="index.html#parking">Parking</a><a href="index.html#contact" class="cta">Contact Us</a>
+  </nav>
+</header>
+
+<div class="page">
+  <div class="sidebar">
+    <div class="sb-head"><h1>Site Map</h1><p>Click a tenant to highlight on the map</p></div>
+    <div class="sb-search"><input type="text" id="sbSearch" placeholder="Search tenants..."></div>
+    <div class="sb-list" id="sbList">
+      <div class="sb-item" data-tenant="roundtable"><div class="sb-logo"><img src="Photos/tenant-logos/round-table-actual.svg" alt=""></div><div class="sb-info"><h3>Round Table Pizza</h3><div class="sb-suite">1161-A</div><div class="sb-phone">(760) 489-0191</div></div></div>
+      <div class="sb-item" data-tenant="donutgram"><div class="sb-logo"><img src="Photos/tenant-logos/donutgram-actual.svg" alt=""></div><div class="sb-info"><h3>Donutgram</h3><div class="sb-suite">1131-A</div><div class="sb-phone">(760) 975-2329</div></div></div>
+      <div class="sb-item" data-tenant="trebol"><div class="sb-logo"><img src="Photos/tenant-logos/trebol.svg" alt=""></div><div class="sb-info"><h3>Trebol Mexican Restaurant</h3><div class="sb-suite">1141-B</div><div class="sb-phone">(442) 248-8141</div></div></div>
+      <div class="sb-item" data-tenant="mazatlan"><div class="sb-logo"><img src="Photos/tenant-logos/mariscos-mazatlan.svg" alt=""></div><div class="sb-info"><h3>Mariscos Mazatlan &amp; Caf&eacute;</h3><div class="sb-suite">1111-F</div><div class="sb-phone">(619) 794-3679</div></div></div>
+      <div class="sb-item" data-tenant="dap"><div class="sb-logo"><img src="Photos/tenant-logos/dap-health-actual.svg" alt=""></div><div class="sb-info"><h3>DAP Health</h3><div class="sb-suite">1111, 1121, 1151</div><div class="sb-phone">(760) 323-2118</div></div></div>
+      <div class="sb-item" data-tenant="pharmacy"><div class="sb-logo"><img src="Photos/tenant-logos/express-pharmacy.svg" alt=""></div><div class="sb-info"><h3>Express Pharmacy</h3><div class="sb-suite">1111-C</div><div class="sb-phone">(760) 755-7880</div></div></div>
+      <div class="sb-item" data-tenant="garden"><div class="sb-logo"><img src="Photos/tenant-logos/garden-pick-actual.svg" alt=""></div><div class="sb-info"><h3>Garden Pick Market</h3><div class="sb-suite">1131-B/C/D/E &amp; J</div><div class="sb-phone">(760) 233-5688</div></div></div>
+      <div class="sb-item" data-tenant="lenas"><div class="sb-logo"><img src="Photos/tenant-logos/lenas-liquor.svg" alt=""></div><div class="sb-info"><h3>Lena's Liquor &amp; Market</h3><div class="sb-suite">1141-A</div><div class="sb-phone">(760) 745-2673</div></div></div>
+      <div class="sb-item" data-tenant="monte"><div class="sb-logo"><img src="Photos/tenant-logos/monte-de-piedad.svg" alt=""></div><div class="sb-info"><h3>Monte de Piedad</h3><div class="sb-suite">1151-A2</div><div class="sb-phone">(760) 480-5604</div></div></div>
+      <div class="sb-item" data-tenant="farmers"><div class="sb-logo"><img src="Photos/tenant-logos/farmers-actual.svg" alt=""></div><div class="sb-info"><h3>Farmer's Insurance</h3><div class="sb-suite">1141-D</div><div class="sb-phone">(760) 480-9200</div></div></div>
+      <div class="sb-item" data-tenant="locksmith"><div class="sb-logo"><img src="Photos/tenant-logos/locksmith.svg" alt=""></div><div class="sb-info"><h3>Polo Locksmith</h3><div class="sb-suite">Kiosk</div><div class="sb-phone">(760) 390-9675</div></div></div>
+      <div class="sb-item" data-tenant="templo"><div class="sb-logo"><img src="Photos/tenant-logos/templo-pentecostes.svg" alt=""></div><div class="sb-info"><h3>Templo Pentecostes La Hermosa</h3><div class="sb-suite">1131-F/G/H</div><div class="sb-phone">(760) 489-8182</div></div></div>
+    </div>
+  </div>
+
+  <div class="map-area">
+    <div class="map-container">
+      <!--
+        Map built from user-provided SVG coordinates (viewBox 0 0 600 760).
+        Scale factor S = 1.5
+        map_x = round(svg_x * 1.5 - 116.5)
+        map_y = round(svg_y * 1.5 - 188.35)
+      -->
+      <svg class="map-svg" viewBox="0 0 662 920" xmlns="http://www.w3.org/2000/svg">
+        <!-- ============ PROPERTY (drawn first, behind everything) ============ -->
+        <rect x="0" y="0" width="860" height="920" fill="#e4dfd6"/>
+
+        <!-- ============ STREETS (drawn on top of property) ============ -->
+        <rect x="0" y="0" width="55" height="845" class="road"/>
+        <text x="27" y="420" class="street-label" transform="rotate(-90,27,420)" letter-spacing="3">EAST WASHINGTON AVENUE</text>
+        <rect x="0" y="845" width="860" height="55" class="road"/>
+        <text x="350" y="878" class="street-label" letter-spacing="3">BEECH STREET</text>
+
+        <!-- North Ash Street — widened road strip -->
+        <polygon points="156.4,-24 594.7,130 594.7,178 156.4,24" class="road"/>
+        <text x="375" y="80" class="street-label" letter-spacing="3" transform="rotate(19.3,375,80)">NORTH ASH STREET</text>
+
+        <!-- ============ PARKING (placeholder — spaces removed) ============ -->
+
+        <!-- ============ BUILDINGS (from user-provided SVG coordinates) ============ -->
+        <!-- Scale: S=1.5, map_x = svg_x*1.5-116.5, map_y = svg_y*1.5-188.35 -->
+
+        <!-- ===== 1151 — TOP LEFT (4 stacked suites) ===== -->
+        <g class="bldg" data-tenant="monte">
+          <rect x="85" y="80" width="66" height="29" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="118" y="97" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6.5" fill="#e88820" font-weight="600">MONTE DE</text>
+          <text x="118" y="105" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="5" fill="#e88820" font-weight="600">PIEDAD</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="85" y="109" width="66" height="21" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="118" y="123" text-anchor="middle" font-size="8" font-weight="900" font-family="Arial,sans-serif">
+            <tspan fill="#6dd8c8">d</tspan><tspan fill="#f07060">a</tspan><tspan fill="#b090d0">p</tspan>
+          </text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="85" y="130" width="66" height="27" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="118" y="147" class="slbl" font-size="6">B</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="85" y="157" width="66" height="21" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="118" y="171" class="slbl" font-size="6">C</text>
+        </g>
+        <text x="118" y="72" class="bldg-label">1151</text>
+
+        <!-- ===== 1161 — TOP CENTER (Round Table Pizza, tilted quad) ===== -->
+        <g class="bldg" data-tenant="roundtable">
+          <polygon points="312,130 390,157 369,215 292,188" fill="#8b1a1a" class="suite-rect"/>
+          <g transform="rotate(19,341,173)">
+            <text x="341" y="168" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="9" fill="#f5e6c8" letter-spacing=".5">ROUND TABLE</text>
+            <text x="341" y="179" text-anchor="middle" font-family="Georgia,serif" font-weight="400" font-size="6" fill="#e0c8a0" letter-spacing="2">PIZZA</text>
+            <text x="341" y="188" class="slbl" font-size="5">1161-A</text>
+          </g>
+        </g>
+        <text x="341" y="120" class="bldg-label">1161</text>
+
+        <!-- ===== 1141 — CENTER LEFT (A + B side-by-side, D internal to B) ===== -->
+        <g class="bldg" data-tenant="lenas">
+          <rect x="85" y="377" width="65" height="72" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="117" y="408" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="8" fill="#e88820" font-weight="700" letter-spacing="1">LENA'S</text>
+          <text x="117" y="420" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="5.5" fill="#e88820" font-weight="500">LIQUOR &amp; MKT</text>
+          <text x="117" y="442" class="slbl slbl-dk" font-size="6">A</text>
+        </g>
+        <g class="bldg" data-tenant="trebol">
+          <rect x="149" y="377" width="65" height="72" rx="2" fill="#4a2070" class="suite-rect"/>
+          <text x="181" y="393" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="9" fill="#fff" font-weight="700">TREBOL</text>
+          <text x="181" y="401" class="slbl" font-size="5">B</text>
+        </g>
+        <!-- D is a small internal room inside B -->
+        <g class="bldg" data-tenant="farmers">
+          <rect x="184" y="403" width="29" height="44" rx="2" fill="#4a2070" class="suite-rect"/>
+          <text x="198" y="430" class="slbl" font-size="6">D</text>
+        </g>
+        <text x="150" y="369" class="bldg-label">1141</text>
+
+        <!-- ===== KIOSK — Polo Locksmith ===== -->
+        <g class="bldg" data-tenant="locksmith">
+          <rect x="60" y="560" width="55" height="28" rx="12" fill="#4a2070" class="suite-rect"/>
+          <text x="87" y="573" class="slbl" font-size="5" font-weight="700">POLO</text>
+          <text x="87" y="581" class="slbl" font-size="4">LOCKSMITH</text>
+        </g>
+
+        <!-- ===== 1131 — RIGHT SIDE STAIRCASE (3 tiers stepping right) ===== -->
+        <!-- Tier 1: suites A-D at x=446 (w=82) -->
+        <g class="bldg" data-tenant="donutgram">
+          <rect x="446" y="301" width="82" height="25" rx="2" fill="#8b1a1a" class="suite-rect"/>
+          <text x="487" y="317" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="300" font-size="8" fill="#f5e6c8" letter-spacing="1">DONUTGRAM</text>
+        </g>
+        <g class="bldg" data-tenant="garden">
+          <rect x="446" y="325" width="82" height="26" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="487" y="342" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="7" fill="#e88820" font-weight="700">B</text>
+        </g>
+        <g class="bldg" data-tenant="garden">
+          <rect x="446" y="351" width="82" height="17" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="487" y="363" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6" fill="#e88820" font-weight="700">C</text>
+        </g>
+        <g class="bldg" data-tenant="garden">
+          <rect x="446" y="368" width="82" height="31" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="487" y="387" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="8" fill="#e88820" font-weight="700">GARDEN PICK</text>
+          <text x="487" y="396" class="slbl slbl-dk" font-size="5">D</text>
+        </g>
+        <!-- Tier 2: suites E-H at x=461 (w=80, stepped ~15px right) -->
+        <g class="bldg" data-tenant="garden">
+          <rect x="461" y="400" width="80" height="27" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="501" y="417" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="6" fill="#e88820" font-weight="700">E</text>
+        </g>
+        <g class="bldg" data-tenant="templo">
+          <rect x="461" y="426" width="80" height="17" rx="2" fill="#4a2070" class="suite-rect"/>
+          <text x="501" y="438" class="slbl" font-size="6">F</text>
+        </g>
+        <g class="bldg" data-tenant="templo">
+          <rect x="461" y="443" width="80" height="17" rx="2" fill="#4a2070" class="suite-rect"/>
+          <text x="501" y="455" class="slbl" font-size="6">G</text>
+        </g>
+        <g class="bldg" data-tenant="templo">
+          <rect x="461" y="460" width="80" height="24" rx="2" fill="#4a2070" class="suite-rect"/>
+          <text x="501" y="474" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="7" fill="#fff" font-weight="600">TEMPLO</text>
+          <text x="501" y="482" class="slbl" font-size="5">H</text>
+        </g>
+        <!-- Tier 3: suites J-L at x=475 (w=79, stepped another ~14px right) -->
+        <g class="bldg" data-tenant="garden">
+          <rect x="475" y="484" width="79" height="25" rx="2" fill="#f5f0e8" stroke="#e88820" stroke-width="1.8" class="suite-rect"/>
+          <text x="514" y="500" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="7" fill="#e88820" font-weight="700">GARDEN PICK</text>
+          <text x="514" y="508" class="slbl slbl-dk" font-size="5">J</text>
+        </g>
+        <g class="bldg" data-tenant="vacant">
+          <rect x="475" y="509" width="79" height="24" rx="2" class="avail"/>
+          <text x="514" y="524" font-family="Work Sans,sans-serif" font-size="5.5" fill="#6b5d50" text-anchor="middle" font-weight="600">K</text>
+        </g>
+        <g class="bldg" data-tenant="vacant">
+          <rect x="475" y="533" width="79" height="39" rx="2" class="avail"/>
+          <text x="514" y="556" font-family="Work Sans,sans-serif" font-size="5.5" fill="#6b5d50" text-anchor="middle" font-weight="600">L</text>
+        </g>
+        <text x="487" y="293" class="bldg-label">1131</text>
+
+        <!-- ===== 1121 — DIAMOND (DAP Health) ===== -->
+        <g class="bldg" data-tenant="dap">
+          <polygon points="568,677 465,572 355,689 456,791" fill="#1a7a6c" class="suite-rect"/>
+          <text x="461" y="676" text-anchor="middle" font-size="22" font-weight="900" font-family="Arial,sans-serif">
+            <tspan fill="#6dd8c8">d</tspan><tspan fill="#f07060">a</tspan><tspan fill="#b090d0">p</tspan>
+          </text>
+          <text x="461" y="696" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#fff" font-weight="500">Health</text>
+          <text x="461" y="716" class="slbl" font-size="7">1121 &#8226; 15,625 sf</text>
+        </g>
+        <text x="370" y="620" class="bldg-label">1121</text>
+
+        <!-- ===== 1111 — BOTTOM STRIP (F,H,E,D,C,B + offset A,G) ===== -->
+        <g class="bldg" data-tenant="mazatlan">
+          <rect x="80" y="706" width="50" height="68" rx="2" fill="#8b1a1a" class="suite-rect"/>
+          <text x="105" y="734" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="5.5" fill="#fff" font-weight="600">MARISCOS</text>
+          <text x="105" y="742" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="5" fill="#fff" font-weight="600">MAZATLAN</text>
+          <text x="105" y="766" class="slbl" font-size="6">F</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="130" y="706" width="20" height="68" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="140" y="743" class="slbl" font-size="5">H</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="150" y="706" width="21" height="68" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="160" y="743" class="slbl" font-size="5">E</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="172" y="706" width="33" height="68" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="188" y="743" class="slbl" font-size="6">D</text>
+        </g>
+        <g class="bldg" data-tenant="pharmacy">
+          <rect x="205" y="706" width="34" height="68" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="222" y="734" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="5.5" fill="#fff" font-weight="600">EXPRESS</text>
+          <text x="222" y="742" text-anchor="middle" font-family="Work Sans,sans-serif" font-size="4.5" fill="#cde">PHARMACY</text>
+          <text x="222" y="766" class="slbl" font-size="6">C</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="239" y="706" width="19" height="68" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="248" y="743" class="slbl" font-size="5">B</text>
+        </g>
+        <!-- A and G in offset attached block (y=716 vs 706) -->
+        <g class="bldg" data-tenant="dap">
+          <rect x="258" y="716" width="44" height="66" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="280" y="746" text-anchor="middle" font-size="10" font-weight="900" font-family="Arial,sans-serif">
+            <tspan fill="#6dd8c8">d</tspan><tspan fill="#f07060">a</tspan><tspan fill="#b090d0">p</tspan>
+          </text>
+          <text x="280" y="766" class="slbl" font-size="5">A</text>
+        </g>
+        <g class="bldg" data-tenant="dap">
+          <rect x="302" y="716" width="33" height="66" rx="2" fill="#1a7a6c" class="suite-rect"/>
+          <text x="318" y="746" text-anchor="middle" font-size="10" font-weight="900" font-family="Arial,sans-serif">
+            <tspan fill="#6dd8c8">d</tspan><tspan fill="#f07060">a</tspan><tspan fill="#b090d0">p</tspan>
+          </text>
+          <text x="318" y="766" class="slbl" font-size="5">G</text>
+        </g>
+        <text x="200" y="698" class="bldg-label">1111</text>
+
+      </svg>
+    </div>
+
+    <div class="map-tip" id="mapTip">
+      <img class="tip-logo" id="tipLogo" src="" alt="">
+      <h3 id="tipName"></h3>
+      <div class="tip-suite" id="tipSuite"></div>
+      <div class="tip-desc" id="tipDesc"></div>
+      <div class="tip-phone" id="tipPhone"></div>
+      <div class="tip-links" id="tipLinks"></div>
+    </div>
+
+    <div class="legend">
+      <h4>Legend</h4>
+      <div class="leg-row"><div class="leg-dot" style="background:#1a7a6c"></div> Medical &amp; Health</div>
+      <div class="leg-row"><div class="leg-dot" style="background:#8b1a1a"></div> Dining</div>
+      <div class="leg-row"><div class="leg-dot" style="background:#f5f0e8;border:2px solid #e88820"></div> Retail / Grocery</div>
+      <div class="leg-row"><div class="leg-dot" style="background:#4a2070"></div> Services &amp; Community</div>
+      <div class="leg-row"><div class="leg-dot" style="background:#c8c0b4;border:1px dashed #a09888"></div> Available</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tenants={
+    roundtable:{name:'Round Table Pizza',suite:'1161-A',desc:'Hand-tossed pizzas, wings, salads, and cold beverages in a family-friendly setting.',phone:'(760) 489-0191',web:'https://www.roundtablepizza.com',fb:'https://www.facebook.com/RoundTablePizza',ig:'https://www.instagram.com/roundtablepizza',logo:'Photos/tenant-logos/round-table-actual.svg'},
+    donutgram:{name:'Donutgram',suite:'1131-A',desc:'Fresh-baked donuts, coffee, and breakfast treats made daily.',phone:'(760) 975-2329',web:'https://donutgram.square.site',fb:'https://www.facebook.com/donutgramco/',ig:'https://www.instagram.com/donutgramco/',logo:'Photos/tenant-logos/donutgram-actual.svg'},
+    trebol:{name:'Trebol Mexican Restaurant',suite:'1141-B',desc:'Authentic tacos, burritos, and homestyle plates prepared fresh daily.',phone:'(442) 248-8141',fb:'https://www.facebook.com/p/Trebol-Mexican-Restaurant-100074052012764/',ig:'https://www.instagram.com/trebolrestaurantinc/',logo:'Photos/tenant-logos/trebol.svg'},
+    mazatlan:{name:'Mariscos Mazatlan & Caf\u00e9',suite:'1111-F',desc:'Fresh seafood, traditional Mexican plates, and caf\u00e9 beverages.',phone:'(619) 794-3679',fb:'https://www.facebook.com/mariscosmazatlan1111',ig:'https://www.instagram.com/mariscosmazatlanescondido/',logo:'Photos/tenant-logos/mariscos-mazatlan.svg'},
+    dap:{name:'DAP Health',suite:'Buildings 1111, 1121 &amp; 1151',desc:'Comprehensive primary care, behavioral health, and community wellness.',phone:'(760) 323-2118',web:'https://daphealth.org',fb:'https://www.facebook.com/DAPHealth',ig:'https://www.instagram.com/daphealth',logo:'Photos/tenant-logos/dap-health-actual.svg'},
+    pharmacy:{name:'Express Pharmacy',suite:'1111-C',desc:'Convenient prescription services and personalized pharmacy care.',phone:'(760) 755-7880',fb:'https://www.facebook.com/p/Express-Pharmacy-Escondido-61574592313285/',logo:'Photos/tenant-logos/express-pharmacy.svg'},
+    garden:{name:'Garden Pick Market',suite:'1131-B/C/D/E &amp; J',desc:'Fresh produce, pantry staples, prepared foods, and household essentials.',phone:'(760) 233-5688',web:'https://gardenpickmarket.com/',fb:'https://www.facebook.com/p/Garden-Pick-Market-Escondido-100076273128011/',ig:'https://www.instagram.com/gardenpickmarket/',logo:'Photos/tenant-logos/garden-pick-actual.svg'},
+    lenas:{name:"Lena's Liquor & Market",suite:'1141-A',desc:'Beer, wine, spirits, snacks, and convenience items.',phone:'(760) 745-2673',fb:'https://www.facebook.com/LenasLiquorStore/',ig:'https://www.instagram.com/lenas_liquor/',logo:'Photos/tenant-logos/lenas-liquor.svg'},
+    monte:{name:'Monte de Piedad',suite:'1151-A2',desc:'Collateral loans, gold buying, electronics, jewelry, and tools.',phone:'(760) 480-5604',web:'https://www.montedepiedad.com',fb:'https://www.facebook.com/p/Monte-de-Piedad-100067433913992/',ig:'https://www.instagram.com/montedepiedad_sd/',logo:'Photos/tenant-logos/monte-de-piedad.svg'},
+    farmers:{name:"Farmer's Insurance",suite:'1141-D',desc:'Auto, home, life, and business insurance from your local agent.',phone:'(760) 480-9200',web:'https://www.farmers.com',logo:'Photos/tenant-logos/farmers-actual.svg'},
+    locksmith:{name:'Polo Locksmith',suite:'Kiosk',desc:'Key cutting, lock installation, rekeying, and emergency lockout services.',phone:'(760) 390-9675',fb:'https://www.facebook.com/pololocksmith/',logo:'Photos/tenant-logos/locksmith.svg'},
+    templo:{name:'Templo Pentecostes La Hermosa',suite:'1131-F/G/H',desc:'A welcoming congregation serving Escondido through worship and outreach.',phone:'(760) 489-8182',logo:'Photos/tenant-logos/templo-pentecostes.svg'},
+    vacant:{name:'Available for Lease',suite:'1131 E Washington Ave &middot; Suite K/L',desc:'3,282 SF (can be demised)<br>$2.15 PSF NNN<br>Prominent end-cap location<br>20,328 cars/day pass E Washington &amp; N Ash'}
+  };
+  var tip=document.getElementById('mapTip');
+  var hideTimer;
+  function scheduleHide(){clearTimeout(hideTimer);hideTimer=setTimeout(function(){tip.classList.remove('show')},250);}
+  function cancelHide(){clearTimeout(hideTimer);}
+  tip.addEventListener('mouseenter',cancelHide);
+  tip.addEventListener('mouseleave',scheduleHide);
+  document.querySelectorAll('.bldg[data-tenant]').forEach(function(el){
+    el.addEventListener('mouseenter',function(){
+      cancelHide();
+      var t=tenants[el.dataset.tenant];if(!t)return;
+      var logoEl=document.getElementById('tipLogo');
+      if(t.logo){logoEl.src=t.logo;logoEl.style.display='';}else{logoEl.style.display='none';}
+      document.getElementById('tipName').textContent=t.name;
+      document.getElementById('tipSuite').innerHTML=t.suite;
+      document.getElementById('tipDesc').innerHTML=t.desc;
+      var phoneEl=document.getElementById('tipPhone');
+      if(t.phone){phoneEl.textContent=t.phone;phoneEl.style.display='';}else{phoneEl.style.display='none';}
+      var links='';
+      if(t.web)links+='<a href="'+t.web+'" target="_blank">Website</a>';
+      if(t.fb)links+='<a href="'+t.fb+'" target="_blank">Facebook</a>';
+      if(t.ig)links+='<a href="'+t.ig+'" target="_blank">Instagram</a>';
+      document.getElementById('tipLinks').innerHTML=links;
+      tip.classList.add('show');
+    });
+    el.addEventListener('mousemove',function(e){
+      var ma=document.querySelector('.map-area').getBoundingClientRect();
+      var x=e.clientX-ma.left+16,y=e.clientY-ma.top-10;
+      if(x+250>ma.width)x=e.clientX-ma.left-260;
+      if(y+220>ma.height)y=e.clientY-ma.top-220;
+      tip.style.left=x+'px';tip.style.top=y+'px';
+    });
+    el.addEventListener('mouseleave',scheduleHide);
+  });
+  document.querySelectorAll('.sb-item').forEach(function(item){
+    item.addEventListener('click',function(){
+      var tid=item.dataset.tenant;
+      document.querySelectorAll('.sb-item').forEach(function(i){i.classList.remove('active')});
+      item.classList.add('active');
+      document.querySelectorAll('.bldg').forEach(function(b){
+        if(b.dataset.tenant===tid){b.classList.add('highlight');b.style.opacity='1';}
+        else{b.classList.remove('highlight');b.style.opacity='0.25';}
+      });
+      setTimeout(function(){
+        document.querySelectorAll('.bldg').forEach(function(b){b.classList.remove('highlight');b.style.opacity='1';});
+      },2500);
+    });
+  });
+  document.getElementById('sbSearch').addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    document.querySelectorAll('.sb-item').forEach(function(item){
+      item.style.display=item.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1?'':'none';
+    });
+  });
+  document.getElementById('navTog').onclick=function(){document.getElementById('mainNav').classList.toggle('open')};
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140">
+  <rect width="280" height="140" rx="4" fill="#1a5c7a"/>
+  <!-- Wave lines -->
+  <path d="M0,45 Q35,35 70,45 T140,45 T210,45 T280,45" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+  <path d="M0,52 Q35,42 70,52 T140,52 T210,52 T280,52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+  <!-- Shrimp icon simplified -->
+  <path d="M128,50 Q132,36 140,34 Q148,36 152,50 Q148,54 140,55 Q132,54 128,50Z" fill="none" stroke="#f0c850" stroke-width="1.8"/>
+  <line x1="134" y1="55" x2="130" y2="64" stroke="#f0c850" stroke-width="1.2"/>
+  <line x1="140" y1="56" x2="140" y2="66" stroke="#f0c850" stroke-width="1.2"/>
+  <line x1="146" y1="55" x2="150" y2="64" stroke="#f0c850" stroke-width="1.2"/>
+  <text x="140" y="90" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="18" fill="#fff" letter-spacing="1">MARISCOS</text>
+  <text x="140" y="110" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" fill="#f0c850" letter-spacing="2">MAZATLAN</text>
+  <text x="140" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(255,255,255,.6)" letter-spacing="4">&amp; CAFE</text>
+</svg>
